@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstaGlide | Premium Instagram Video Downloader</title>
+  <meta name="description" content="Download Instagram videos instantly in high definition. Fast, secure, and beautiful user experience with InstaGlide.">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="/styling.css">
+</head>
+<body>
+
+  <!-- Background Animated Glowing Mesh Orbs -->
+  <div class="bg-glow-wrapper">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header Section -->
+    <header>
+      <div class="logo-wrapper">
+        <div class="logo-icon">
+          <i data-lucide="instagram" style="width: 26px; height: 26px;"></i>
+        </div>
+      </div>
+      <h1>InstaGlide</h1>
+      <p class="subtitle">Download Instagram Videos instantly in premium HD quality. Simple, fast, and secure.</p>
+    </header>
+
+    <!-- Main Downloader Card -->
+    <main class="main-card" id="downloader-panel">
+      <!-- Error Banner -->
+      <div class="error-message" id="error-banner">
+        <i data-lucide="alert-circle" style="flex-shrink:0;"></i>
+        <span id="error-text">Please enter a valid Instagram URL.</span>
+      </div>
+
+      <!-- Downloader Form -->
+      <form id="download-form" onsubmit="event.preventDefault();">
+        <div class="input-group">
+          <div class="input-container">
+            <input 
+              type="url" 
+              id="instagram-url" 
+              class="input-field" 
+              placeholder="Paste Instagram video/reel link here..." 
+              required
+              autocomplete="off"
+            >
+            <i data-lucide="link" class="input-icon"></i>
+          </div>
+          <button type="submit" class="btn-primary" id="btn-download">
+            <span>Get Download</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </form>
+
+      <!-- Loader (Shows during API Fetch) -->
+      <div class="loader-wrapper" id="loader">
+        <div class="spinner"></div>
+        <p class="loading-text">Extracting Video <span class="loading-dots"></span></p>
+      </div>
+
+      <!-- Video Result Reveal -->
+      <div class="result-wrapper" id="result-container">
+        <div class="result-card">
+          <div class="video-container">
+            <video id="output-video" class="video-player" controls preload="metadata">
+              <source id="video-source" src="" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title" id="video-title">Instagram Video</h3>
+            <p class="video-meta">HD Quality Video ready for download</p>
+          </div>
+          <div class="action-buttons">
+            <a href="" id="btn-direct-download" download class="btn-primary" style="height: 52px; text-decoration: none;" target="_blank">
+              <i data-lucide="download"></i>
+              <span>Download Video</span>
+            </a>
+            <button id="btn-copy-link" class="btn-secondary">
+              <i data-lucide="copy"></i>
+              <span>Copy Link</span>
+            </button>
+            <button id="btn-reset" class="btn-secondary">
+              <i data-lucide="refresh-cw"></i>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Recent History Section -->
+    <section class="history-section" id="history-panel">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i data-lucide="history" style="color: var(--text-pink);"></i>
+          <span>Recent Downloads</span>
+        </h2>
+        <button id="btn-clear-history" class="clear-btn">
+          <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+          <span>Clear All</span>
+        </button>
+      </div>
+      <div class="history-list" id="history-list">
+        <!-- Rendered dynamically in Javascript -->
+      </div>
+    </section>
+
+    <!-- Features Banner -->
+    <section class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon-wrapper">
+          <i data-lucide="zap"></i>
+        </div>
+        <h3 class="feature-title">Ultra Fast</h3>
+        <p class="feature-desc">Download links are parsed and extracted in under 2 seconds.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrapper">
+          <i data-lucide="shield-check"></i>
+        </div>
+        <h3 class="feature-title">Safe & Clean</h3>
+        <p class="feature-desc">No advertisements, no redirection, and clean media extraction.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrapper">
+          <i data-lucide="smartphone"></i>
+        </div>
+        <h3 class="feature-title">Cross Platform</h3>
+        <p class="feature-desc">Works seamlessly on PC, Android, iOS, and tablets.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 InstaGlide. Crafted for speed and absolute simplicity.</p>
+    <p>We are not affiliated with Instagram or Meta Platforms, Inc.</p>
+  </footer>
+
+  <!-- Lucide Web Icons Library -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    // Initialize icons immediately
+    lucide.createIcons();
+  </script>
+  <!-- Main JS file -->
+  <script src="/main.js"></script>
+</body>
+</html>
